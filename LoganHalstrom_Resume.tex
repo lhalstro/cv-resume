@@ -1,70 +1,48 @@
-% \documentclass[10pt,letterpaper]{article}
+% !TEX TS-program = pdflatex
+% !TEX encoding = UTF-8 Unicode
 
 \documentclass[10pt,letterpaper,MMMyyyy,nonstop]{simpleresumecv}
-% Class options:
-% 8pt, 9pt, 10pt, 11pt, 12pt, 14pt
-% a4paper, letterpaper, draft, nonstop
-% MMMyyyy, ddMMMyyyy, MMMMyyyy, ddMMMMyyyy, yyyyMMdd, yyyyMM, yyyy
 
-% CV Info (to be customized).
+% CV Information
 \newcommand{\CVAuthor}{Logan Halstrom}
-\newcommand{\CVTitle}{CV for Full-Time Hire at NASA}
-\newcommand{\CVNote}{CV created on {\today}}
+\newcommand{\CVTitle}{Resume - Logan Halstrom}
+\newcommand{\CVNote}{Resume updated on {\today}}
 \newcommand{\CVWebpage}{https://github.com/lhalstro}
 \newcommand{\CVEmail}{loganhalstrom@gmail.com}
 \newcommand{\CVPhone}{(530) 965-0755}
-\newcommand{\CVAddressStreet}{444 Tyrella Avenue}
+\newcommand{\CVAddressStreet}{2474 Alvin Street}
 \newcommand{\CVAddressCity}{Mountain View, CA 94043}
-% \newcommand{\CVAddressStreet}{Department of Mechanical and Aerospace Engineering}
-% \newcommand{\CVAddressCity}{One Shields Avenue, Davis, CA 95616}
 
-%hyperlink variables
-\newcommand\hrvip{Center for Human/Robotics/Vehicle Integration and Performance}
+% Hyperlink and Organization Macros
 \newcommand\hrviplink{\href{https://hrvip.ucdavis.edu/}{Center for Human/Robotics/Vehicle Integration and Performance}}
-\newcommand\UCDavis{University of California, Davis}
 \newcommand\UCDavislink{\href{http://mae.ucdavis.edu/}{University of California, Davis}}
-% \newcommand\aiaaucd{American Institute of Aeronautics and Astronautics}
-% \newcommand\aiaaucdlink\href{https://www.aiaa.org/}{American Institute of Aeronautics and Astronautics}
-
-
 
 \usepackage[T1]{fontenc}
-\usepackage{tinos} %use tinos font
-% \usepackage[scaled]{helvet} %use helvetica font
-% \usepackage{tgpagella}
-
-
-
-% \usepackage[letterpaper,MMMyyyy,margin=0.75in]{geometry}
+\usepackage{tinos}
 \usepackage[utf8]{inputenc}
 \usepackage{mdwlist}
 \usepackage{textcomp}
+\usepackage{amssymb}
+\usepackage{hyperref}
 
-% \pagestyle{empty}
 \setlength{\tabcolsep}{0em}
 
-\usepackage{hyperref}
-% \hypersetup{
-%     colorlinks=true,
-%     urlcolor=blue,
-% }
-
-\usepackage{doi}
-\usepackage{natbib}
-\bibliographystyle{unsrtnat}
-% \setcitestyle{authoryear,open={((},close={))}}
-
-
-% change default 2nd bullet from * to square
-\usepackage{amssymb}
+% Custom bullet points
 \renewcommand{\labelitemii}{\tiny $\blacksquare$}
-
 \renewcommand{\labelitemiii}{\normalfont \bfseries \textendash}
 
+% Left and right aligned header row
+\newcommand{\headerrow}[2]
+{\begin{tabular*}{\linewidth}{l@{\extracolsep{\fill}}r}
+    #1 &
+    #2 \\
+\end{tabular*}}
 
+% C++ formatting macro
+\newcommand{\CPP}
+{C\nolinebreak[4]\hspace{-.05em}\raisebox{.22ex}{\footnotesize\bf ++}}
 
-% indentsection style, used for sections that aren't already in lists
-% that need indentation to the level of all text in the document
+% Indentation environments
 \newenvironment{indentsection}[1]%
 {\begin{list}{}%
     {\setlength{\leftmargin}{#1}}%
@@ -72,57 +50,25 @@
 }
 {\end{list}}
 
-% opposite of above; bump a section back toward the left margin
-\newenvironment{unindentsection}[1]%
-{\begin{list}{}%
-    {\setlength{\leftmargin}{-0.5#1}}%
-    \item[]%
-}
-{\end{list}}
-
-% format two pieces of text, one left aligned and one right aligned
-\newcommand{\headerrow}[2]
-{\begin{tabular*}{\linewidth}{l@{\extracolsep{\fill}}r}
-    #1 &
-    #2 \\
-\end{tabular*}}
-
-
-% make "C++" look pretty when used in text by touching up the plus signs
-\newcommand{\CPP}
-{C\nolinebreak[4]\hspace{-.05em}\raisebox{.22ex}{\footnotesize\bf ++}}
-
-% Remove numbers from publications
-\makeatletter
-\def\@bibitem#1{\item[]%
-    \if@filesw\immediate\write\@auxout{\string \bibcite {#1}{\the\value{\@listctr }}}\fi\ignorespaces}
-\makeatletter
-
-
-
-
-
-% and the actual content starts here
 \begin{document}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% TITLE BLOCK %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% TITLE BLOCK
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \begin{center}
     {\huge \textbf{\CVAuthor}}
 
-    \ \CVAddressStreet\ \ \textbullet
+    \CVAddressStreet\ \ \textbullet
     \ \ \CVAddressCity
     \\
-    \hspace{1.7em} \CVEmail\ \ \textbullet
-               \ \ \CVPhone\ \ \textbullet
-               \ \ \CVWebpage
+    \CVEmail\ \ \textbullet
+    \ \ \CVPhone\ \ \textbullet
+    \ \ \CVWebpage
 \end{center}
 
-
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%% EDUCATION %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% EDUCATION
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \hrule
@@ -134,29 +80,28 @@
 
     \item
           \headerrow
-          {\textbf{University of California, Davis}}
+          {\textbf{\UCDavislink}}
           {\textbf{Davis, CA}}
           \\
           \headerrow
-          {\emph{Ph.D. Mechanical and Aerospace Engineering} (GPA: 3.86)}
-          {\emph{\DatestampYMD{2013}{09}{15} -- \DatestampYMD{2020}{09}{15}} }
+          {\emph{Ph.D., Mechanical and Aerospace Engineering} (GPA: 3.86)}
+          {\emph{\DatestampYMD{2013}{09}{15} -- \DatestampYMD{2021}{09}{15}}}
           \begin{itemize*}
-              \item Thesis: {Computational Fluid Dynamics Simulation and Validation of Parachute Pendulum Motion}
+              \item Thesis: \emph{Computational Fluid Dynamics Simulation and Validation of Parachute Pendulum Motion}
               \item Advisor: Dr. Stephen K. Robinson
           \end{itemize*}
 
           \headerrow
-          {\emph{B.S. Aerospace Engineering and B.S. Mechanical Engineering} (GPA: 3.72)}
-          % {\emph{Sep 2013 -- Sep 2020}}
-          {\emph{\DatestampYMD{2008}{09}{15} -- \DatestampYMD{2013}{06}{15}} }
+          {\emph{B.S., Aerospace Engineering and Mechanical Engineering} (GPA: 3.72)}
+          {\emph{\DatestampYMD{2008}{09}{15} -- \DatestampYMD{2013}{06}{15}}}
           \begin{itemize*}
-              \item Graduated with College Honors
+              \item Graduated with College Honors (Cum Laude)
           \end{itemize*}
 
 \end{itemize}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%% WORK EXPERIENCE %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% WORK EXPERIENCE
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \hrule
@@ -169,252 +114,105 @@
     %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
     \item
         \headerrow
-        {\textbf{Ames Research Center, National Aeronautics and Space Administration}}
+        {\textbf{NASA Ames Research Center}}
         {\textbf{Moffett Field, CA}}
         \\
-        %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
         \headerrow
-        {\emph{Research Aerospace Engineer}, Systems Analysis Office (ARC-AA)}
+        {\emph{Research Aerospace Engineer (AST)}, Systems Analysis Office (ARC-AA)}
         {\emph{\DatestampYMD{2020}{06}{07} -- Present}}
 
         \begin{itemize*}
-            % \item \textbf{Responsibilities:}
-            % \begin{itemize*}
-            %     \item Designed and analyzed crewed spacecraft using Computational Fluid Dynamics simulation techniques
-            %     \item Created computational grids for modeling complex geometries and performed sensitivity studies
-            %     \item Generated informative visual representations and animations of aerodynamic flow solutions
-            % \end{itemize*}
-
-            \item \textbf{Supervisor:} Susie Go
+            \item \textbf{Key Projects and Technical Leadership:}
+            \begin{itemize*}
+                \item \textbf{Artemis I \& II Post-Flight Aerodynamic Analysis:} Reconstructed reentry vehicle trajectory and aerodynamic loads using Flush Air Data System (FADS) flight test data; built CFD-based FADS aerodynamic models and authored Post-Flight Analysis Report FTO memos.
+                \item \textbf{Unitary Plan Wind Tunnel Computational Characterization:} Led a multi-center team of 10--20 engineers modeling the Ames 11-ft Wind Tunnel; directed development of a new computational boundary condition for wall slots and planned validation wind tunnel tests.
+                \item \textbf{Subsonic Flight Demonstrator (X-66 SFD):} Developed CFD framework for transonic truss-braced wing aero studies in collaboration with Space Act Agreement industry partners; simulated Ames UPWT conditions to refine flight vehicle models.
+                \item \textbf{Orion Crew Vehicle Aerodynamic Analysis:} Executed 1,000+ transonic/supersonic CFD simulations to formulate the Orion Aero Database v1.0 release milestone; developed machine learning aero models fusing wind tunnel and CFD data.
+                \item \textbf{Mars Vehicle Supersonic Retropropulsion (SRP):} Executed 50+ high-fidelity CFD simulations of SRP flow fields for Hypersonic Inflatable Aerodynamic Decelerators (HIAD); correlated results to wind tunnel test data to quantify CFD uncertainty.
+                \item \textbf{CFD Software Development:} Contributed to NASA's OVERFLOW development roadmap, maintained team version control repositories, and facilitated group migration to the CAPE CFD automation platform.
+            \end{itemize*}
+            \item \textbf{Supervisor:} Joseph Garcia
         \end{itemize*}
 
     %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
     \item
         \headerrow
-        {\textbf{Johnson Space Center, National Aeronautics and Space Administration}}
+        {\textbf{NASA Johnson Space Center}}
         {\textbf{Houston, TX}}
         \\
-        %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
         \headerrow
         {\emph{NASA Pathways Intern}, Applied Aeroscience and CFD Branch (EG3)}
-        {\emph{\DatestampYMD{2014}{01}{31} -- \DatestampYMD{2020}{06}{07}}}
+        {\emph{\DatestampYMD{2016}{01}{15} -- \DatestampYMD{2020}{06}{07}}}
 
         \begin{itemize*}
-            \item \textbf{Responsibilities:}
-            \begin{itemize*}
-                \item Designed and analyzed crewed spacecraft using Computational Fluid Dynamics simulation techniques
-                % \item Performed risk analysis and verification and validation oversight of aerospace vehicle design %extra detail*********************
-                % \item Created computational grids for modeling complex geometries and aerodynamic phenomena
-                \item Created computational grids for modeling complex geometries and performed sensitivity studies
-                \item Generated informative visual representations and animations of aerodynamic flow solutions
-            \end{itemize*}
-
-            \item \textbf{CFD Simulation and Analysis Projects:}
-            \begin{itemize*}
-                \item Oscillatory motion and unsteady aerodynamics of crew reentry vehicle parachutes
-                \item Dynamic loading and failure of wind tunnel wall panels due to blockage from moving parachute
-                \item Crew capsule separation during launch abort and analysis of unsteady proximity aerodynamics
-                \item Transonic aerodynamic stability analysis for atmospheric reentry data probe spacecraft
-            \end{itemize*}
-
-            \item \textbf{Aerodynamics Design Products:}
-            \begin{itemize*}
-                \item Parallelized genetic algorithm for design optimization of the Orion Flush Air Data System (FADS) sensor array
-                \item General-use FADS trajectory reconstruction algorithm to facilitate team collaboration
-                % \item Novel design optimization metric for FADS robustness based on uncertainty quantification %extra detail*********************
-            \end{itemize*}
-
-            % \item \textbf{Projects:}
-            % \begin{itemize*}
-            %     \item Simulated oscillatory motion and aerodynamics of crew reentry vehicle parachutes
-            %     \item Simulated dynamic loading of wind tunnel walls due to blockage from moving parachute
-            %     \item Simulated crew capsule separation during launch abort and analyzed unsteady proximity aerodynamics
-            %     \item Developed a genetic algorithm for design optimization of the Orion Flush Air Data System (FADS) sensor array
-            %     \item Developed a general-use FADS trajectory reconstruction algorithm
-            %     \item Developed a novel optimization criteria for FADS robustness based on uncertainty quantification %extra detail*********************
-            %     \item Performed transonic stability analysis for RED-Data2 re-entry heating probe
-            % \end{itemize*}
+            \item Executed dynamic launch abort simulations analyzing crew module/service module separation and rocket plume proximity aerodynamics.
+            \item Developed a Python-based parallel Genetic Algorithm (NSGA-II) for sensor array placement optimization on the Orion FADS (Artemis I/II).
+            \item Modeled swinging parachute unsteady aerodynamics and evaluated wind tunnel wall dynamic loading risks under flow blockage.
+            \item Developed unified FADS trajectory reconstruction algorithms utilized across inter-center flight analysis teams.
             \item \textbf{Supervisors:} Ben Kirk, Steve Labbe
         \end{itemize*}
 
-        %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
         \headerrow
-        {\emph{USRA Intern}, Aircraft Operations Division (CC3)}
-        {\emph{\DatestampYMD{2013}{07}{08} -- \DatestampYMD{2013}{09}{13}}}
+        {\emph{Engineering Intern (USRA / NASA JSC)}, EG3 Branch \& Aircraft Operations (CC3)}
+        {\emph{\DatestampYMD{2013}{07}{08} -- \DatestampYMD{2015}{09}{15}}}
 
         \begin{itemize*}
-            \item \textbf{Responsibilities:}
-            \begin{itemize*}
-                \item Developed and executed flight experiments
-                \item Managed aircraft operations logistics and applied knowledge of aeronautical flight systems
-                % \item Gained and maintained familiarity with aircraft and piloting systems
-            \end{itemize*}
-
-            \item \textbf{Projects:}
-            \begin{itemize*}
-                \item Designed and conducted a pitot-static calibration flight test for the WB-57 aircraft
-                \item Performed experimental validation of GPS ground speed based pitot-static calibration technique
-                \item Assisted with Reduced Gravity Operations safety inspections
-            \end{itemize*}
-
-            \item \textbf{Supervisors:} Son Nguyen, Gregory Johnson
+            \item Designed and executed WB-57 aircraft pitot-static calibration flight tests; validated GPS ground-speed calibration algorithms in MATLAB.
+            \item Constructed overset grid topologies in Chimera Grid Tools and OVERFLOW for moving-body parachute dynamics and T-38 crew egress meshes.
+            \item Authored Flight Test Plans, supported Safety Reviews, and assisted in Reduced Gravity Operations inspections.
+            \item \textbf{Supervisors:} Gregory Johnson, Son Nguyen
         \end{itemize*}
 
     %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
     \item
         \headerrow
-        {\textbf{\UCDavis}}
+        {\textbf{\UCDavislink}}
         {\textbf{Davis, CA}}
         \\
-        %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
         \headerrow
-        {\emph{Graduate Student Researcher}, \hrvip}
-        {\emph{\DatestampYMD{2013}{09}{020} -- Present}}
+        {\emph{Graduate Student Researcher}, \hrviplink}
+        {\emph{\DatestampYMD{2013}{09}{20} -- \DatestampYMD{2021}{09}{15}}}
         \begin{itemize*}
-            % \item \textbf{Research:}
-            \item[]
-            \begin{itemize*}
-                \item Performed multi-disciplinary CFD simulations of rigid-geometry parachute motion
-                \item Validated and calibrated simulations by comparison to wind tunnel test
-                \item Analyzed results for insight into root cause of dynamic instability of fully-deployed parachutes
-            \end{itemize*}
+            \item Executed multi-disciplinary OVERFLOW CFD simulations of rigid-body parachute oscillation to isolate mechanisms of dynamic instability.
+            \item Calibrated and validated moving-mesh CFD simulations against experimental wind tunnel data.
+            \item Supervised airport hangar laboratory infrastructure and maintained computational software.
             \item \textbf{Principal Investigator:} Dr. Stephen K. Robinson
         \end{itemize*}
 
-        %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
         \headerrow
         {\emph{Teaching Assistant}, Department of Mechanical and Aerospace Engineering}
-        {\emph{\DatestampYMD{2013}{09}{020} -- Present}}
+        {\emph{\DatestampYMD{2013}{09}{20} -- \DatestampYMD{2019}{12}{15}}}
         \begin{itemize*}
-            \item \textbf{Responsibilities:}
+            \item Instructed discussions and lab sections for upper-division courses:
             \begin{itemize*}
-                \item Created senior-level course materials to teach modern industry concepts and techniques
-                \item Held weekly lectures and office hours and fielded student questions about subject matter
-                \item Graded exams and project reports and managed special circumstances for students
+                \item \emph{Applied Aerodynamics (EAE 127)}: Viscous boundary layers, panel methods, compressible/transonic flow, finite wing theory.
+                \item \emph{Computational Aerodynamics (EAE 126)}: Finite difference Euler methods, transonic small-disturbance theory, numerical analysis.
+                \item \emph{Stability and Control of Aerospace Vehicles (EAE 129)}: Equations of motion, state-space modeling, flight control systems.
+                \item \emph{Rocket Propulsion (EAE 140)}: Liquid/solid rocket engine thermo-fluid dynamics and mission design.
             \end{itemize*}
-            \item[]
-            \item \textbf{Courses Taught:}
-            \begin{itemize*}
-                \item \emph{Applied Aerodynamics}:
-                        {Compressible/Transonic flow, viscous effects and boundary layer theory, finite wings, aircraft equilibrium, panel methods}
-                \item \emph{Computational Aerodynamics}:
-                        {2D finite difference Euler methods, transonic small-disturbance theory}
-                \item \emph{Stability and Control of Aerospace Vehicles}:
-                        {State-space representation, longitudinal and lateral stability}
-                \item \emph{Rocket Propulsion}:
-                        {Fluid and thermodynamics of liquid and solid rocket engines}
-            \end{itemize*}
-            \item \textbf{Supervisors:} Dr. Stephen K. Robinson, Dr. Mohamed Hafez, Dr. Ron Hess, and Dr. Jean-Pierre Delplanque
-
         \end{itemize*}
-
 
 \end{itemize}
 
-
-% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% %% PUBLICATIONS %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
-% % \clearpage
-% \hrule
-% \vspace{-0.4em}
-% \subsection*{Selected Publications}
-
-% \nocite{*}
-% \renewcommand{\section}[2]{}%
-% \bibliography{publications}
-
-
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%% PROFESSIONAL AFFILIATIONS & ACTIVITIES %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% PUBLICATIONS
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \hrule
 \vspace{-0.4em}
-\subsection*{PROFESSIONAL AFFILIATIONS \& ACTIVITIES}
+\subsection*{PUBLICATIONS}
 
 \begin{itemize}
     \parskip=0.1em
-
-    %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-    \item
-        \headerrow
-        {\textbf{American Institute of Aeronautics and Astronautics}, UC Davis Chapter}
-        {\textbf{Davis, CA}}
-        \\
-        \headerrow
-        {\emph{Member}}
-        {\emph{\DatestampY{2011} -- Present}}
-
-
-    %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-    \item
-        \headerrow
-        {\textbf{Educational Outreach}, UC Davis}
-        {\textbf{Davis, CA}}
-        \\
-        \headerrow
-        {\emph{HRVIP Coordinator}, UC Davis Picnic Day}
-        {\emph{\DatestampY{2014} -- \DatestampY{2019}}}
-        \begin{itemize*}
-            \item Organized and coordinated Center for Human/Robotics/Vehicle Integration and Performance outreach event
-            \item Provided children and young adults with the opportunity to learn about piloting on flight simulators
-        \end{itemize*}
-
-        \headerrow
-        {\emph{Volunteer}, University Airport Open House}
-        {\emph{\DatestampY{2014} -- \DatestampY{2017}}}
-        \begin{itemize*}
-            \item Volunteered to demonstrate flight simulators and aerospace displays to the public
-        \end{itemize*}
-
-    %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-    \item
-        \headerrow
-        {\textbf{MAE Aerosciences Journal Club}, UC Davis}
-        {\textbf{Davis, CA}}
-        \\
-        \headerrow
-        {\emph{Co-Founder and Chair}}
-        {\emph{\DatestampY{2016} -- \DatestampY{2018}}}
-        % \begin{itemize*}
-        %     \item Co-created departmental journal club for discussing scientific papers in the aerospace field
-        %     \item Scheduled meetings and delegated the responsibility of selecting a topic paper to individual members
-        % \end{itemize*}
-
-    %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-    \item
-        \headerrow
-        {\textbf{Advanced Modeling Aeronautics Team}, UC Davis}
-        {\textbf{Davis, CA}}
-        \\
-        \headerrow
-        {\emph{Team Captain}}
-        {\emph{\DatestampY{2012} -- \DatestampY{2013}}}
-        \begin{itemize*}
-            \item Designed and manufactured an Uncrewed Aerial Vehicle (UAV) optimized for specific mission requirements
-            \item Managed 20 team members throughout all stages of the design process
-            \item Allocated the design process into separate aircraft components delegated to leaders of smaller sub-teams
-            % \item Competed and placed 2nd in the SAE 2013 Aero Design West Competition
-        \end{itemize*}
-
-        \headerrow
-        {\emph{Team Member}}
-        {\emph{\DatestampY{2011} -- \DatestampY{2012}}}
-
-
-
+    \item Halstrom, L., et al., ``Comparison of OVERFLOW Computational and Experimental Results for a Blunt Mars Entry Vehicle Concept During Supersonic Retropropulsion.''
+    \item Halstrom, L., and Robinson, S. K., ``Aerodynamic, Moving-Mesh Modeling of Parachute Pendulum Motion: Development and Validation of a CFD Methodology.''
+    \item Halstrom, L., et al., ``OVERFLOW Analysis of Supersonic Retropropulsion Testing on a Blunt Mars Entry Vehicle Concept.''
+    \item Halstrom, L., and Robinson, S. K., ``Investigation of Off-Body Motion Constraints in OVERFLOW Moving Mesh CFD Simulations of an Aerodynamic Pendulum.''
 \end{itemize}
 
-
-
-
-
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%% SKILLS %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% TECHNICAL SKILLS
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
 
 \hrule
 \vspace{-0.4em}
@@ -423,17 +221,19 @@
 \begin{indentsection}{\parindent}
     \hyphenpenalty=1000
     \begin{description*}
-        \item[Documentation/Presentation:]
-        {\LaTeX}, Beamer, Microsoft Word, Power Point, Excel, G Suite
-        \item[Programming:]
-        Python, MATLAB, FORTRAN, \CPP, MPI/OpenMP, Linux, macOS, Windows
         \item[Computational Fluid Dynamics:]
-        OVERFLOW, OpenFOAM, Chimera Grid Tools, Pointwise, Tecplot 360, ParaView
+        OVERFLOW, CAPE, OpenFOAM, Chimera Grid Tools, Pointwise, Tecplot 360, ParaView
+        \item[Programming \& HPC:]
+        Python, MATLAB, FORTRAN, \CPP, MPI, OpenMP, High-Performance Computing (HPC), Git, Linux, macOS, Windows
+        \item[Mechanical \& Manufacturing:]
+        CAD/CAM, CNC Machining, Welding
+        \item[Documentation \& Tools:]
+        {\LaTeX}, Beamer, Microsoft Office (Word, Excel, PowerPoint), G Suite
     \end{description*}
 \end{indentsection}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%% AWARDS & SCHOLARSHIPS %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% HONORS & AWARDS
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \hrule
@@ -443,163 +243,65 @@
 \begin{itemize}
     \parskip=0.1em
 
-    %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
     \item
         \headerrow
-        {\textbf{Recognition of Excellence}, Aeroscience and Flight Mechanics Division, NASA Johnson Space Center}
-        {\emph{\DatestampY{2019}}}
-        \\
-        \headerrow
-        {\emph{For accomplishments and technical contributions to the CCP program}}
+        {\textbf{Superior Accomplishment Award}, Aeronautics Directorate, NASA Ames Research Center}
+        {\emph{\DatestampY{2023}}}
 
     \item
         \headerrow
-        {\textbf{Mechanical and Aerospace Engineering Departmental Fellowship}, UC Davis}
+        {\textbf{Recognition of Excellence}, Aeroscience and Flight Mechanics Division, NASA JSC}
         {\emph{\DatestampY{2019}}}
-        \\
-        \headerrow
-        {\emph{In recognition of meritorious accomplishments}}
 
     \item
         \headerrow
-        {\textbf{Joseph L. Steger Fellowship}, Joseph L. Steger Foundation}
+        {\textbf{MAE Departmental Fellowship}, University of California, Davis}
+        {\emph{\DatestampY{2019}}}
+
+    \item
+        \headerrow
+        {\textbf{Joseph L. Steger Fellowship in CFD}, Joseph L. Steger Foundation}
         {\emph{\DatestampY{2016} -- \DatestampY{2018}}}
-        \\
-        \headerrow
-        {\emph{Fellowship awarded in recognition of outstanding academic record and excellent work in the area of}}
-        {}
-        {\emph{Computational Fluid Dynamics}}
-
 
     \item
         \headerrow
-        {\textbf{Group Achievement Award}, National Aeronautics and Space Administration}
+        {\textbf{NASA Group Achievement Award}, National Aeronautics and Space Administration}
         {\emph{\DatestampY{2017}}}
         \\
         \headerrow
-        {\emph{For development of an advanced heatshield flight experiment as part of the Xby2016 effort helping extend}}
+        {\emph{For development of the Xby2016 advanced heatshield flight experiment}}
         {}
-        {\emph{the knowledge of aerothermal and TPS modeling through flight}}
-
 
     \item
         \headerrow
-        {\textbf{Outstanding Achievement}, NASA Johnson Space Center Office of Education}
+        {\textbf{Outstanding Achievement Award}, NASA Johnson Space Center Office of Education}
         {\emph{\DatestampY{2015}}}
-        \\
-        \headerrow
-        {\emph{For outstanding contributions as an intern for the Johnson Space Center}}
-
 
     \item
         \headerrow
-        {\textbf{Service Award}, UC Davis Department of Mechanical Engineering}
+        {\textbf{Service Award (AMAT Team Captain)}, UC Davis Department of Mechanical Engineering}
         {\emph{\DatestampY{2013}}}
-        \\
-        \headerrow
-        {\emph{For service as the captain of the Advanced Modeling Aeronautics Team}}
-
-    % \item
-    %     \headerrow
-    %     {\textbf{Regents' Scholar}, University of California}
-    %     {\DatestampY{2011} -- \DatestampY{2013}}
-    %     \\
-    %     \headerrow
-    %     {\emph{The most prestigious award on the UC Davis campus given to students entering with a GPA higher than 3.80}}
-
-    % \item
-    %     \headerrow
-    %     {\textbf{Forrest Mitchell Award}, Northern California Scholarship Federation}
-    %     {\DatestampY{2012}}
-    %     \\
-    %     \headerrow
-    %     {\emph{For maintaining the highest GPA of any Junior scholarship recipient}}
-
-
-
-    % \item
-    %     \headerrow
-    %     {\textbf{Engineering Dean's List}, University of California, Davis}
-    %     {\DatestampY{2011}}
-    %     \\
-    %     \headerrow
-    %     {\emph{For achieving a GPA in the top 16 percent of the College of Engineering}}
-
-    % \item
-    %     \headerrow
-    %     {\textbf{Outstanding Achievement in Physics}, Butte Community College}
-    %     {\DatestampY{2011}}
-    %     \\
-    %     \headerrow
-    %     {\emph{For exceptional performance in the field of physics}}
-
-    % \item
-    %     \headerrow
-    %     {\textbf{Presidential Scholar}, Humboldt State University}
-    %     {\DatestampY{2010}}
-    %     \\
-    %     \headerrow
-    %     {\emph{For achieving a GPA in the top 15th percentile}}
-
-    % \item
-    %     \headerrow
-    %     {\textbf{Bill Kent Award}, Northern California Scholarship Federation}
-    %     {\DatestampY{2009}}
-    %     \\
-    %     \headerrow
-    %     {\emph{For maintaining the highest GPA of any Freshmen scholarship recipient}}
-
 
 \end{itemize}
 
-
-
-
-
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%% LANGUAGES %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% LANGUAGES & INTERESTS
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
 
 \hrule
 \vspace{-0.4em}
-\subsection*{LANGUAGES}
+\subsection*{LANGUAGES \& INTERESTS}
 
 \begin{indentsection}{\parindent}
     \hyphenpenalty=1000
     \begin{description*}
-        \item[English:]
-        Native language
-        \item[Spanish:]
-        Basic (speaking, reading, writing)
-        \item[Russian:]
-        Basic (speaking, reading, writing)
+        \item[Languages:] English (Native), Spanish (Basic/Novice), Russian (Basic/Novice)
+        \item[Interests:] Backpacking, running, reading, cinema, cooking, gardening, digital photography, acoustic guitar, world travel
     \end{description*}
 \end{indentsection}
 
-
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%% INTERESTS %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
-
-\hrule
-\vspace{-0.4em}
-\subsection*{INTERESTS}
-
-\begin{itemize}
-    \item Backpacking, long-distance running, cooking, gardening, digital photography, acoustic guitar, world travel
-\end{itemize}
-
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% CV NOTE %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
-% \UseNoteFont%
-\null\hfill%
-[\textit{\CVNote}]%
+\null\hfill
+[\textit{\CVNote}]
 \hspace{2.0mm}\null
 
 \end{document}
