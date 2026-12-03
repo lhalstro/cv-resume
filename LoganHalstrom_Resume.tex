@@ -27,6 +27,8 @@
 \usepackage{textcomp}
 \usepackage{amssymb}
 \usepackage{hyperref}
+\hypersetup{hidelinks,pdfborder={0 0 0}} % Hyperref setup (no boxes, clean hyperlinks)
+
 
 \setlength{\tabcolsep}{0em}
 
@@ -52,6 +54,58 @@
     \item[]%
 }
 {\end{list}}
+
+% % Bibliography integration via bibentry for Publications
+% \usepackage{doi}
+% \usepackage{natbib}
+% \usepackage{bibentry}
+% % \nobibliography*
+% % \bibliographystyle{unsrtnat} %full citation
+% \bibliographystyle{simpleresumecv}
+
+
+
+% Modern citation formatting with biblatex
+\usepackage[
+    backend=bibtex,
+    style=numeric,
+    sorting=none,
+    giveninits=true,
+    maxnames=99,
+    minnames=1,
+    isbn=false,
+    eprint=false,
+    doi=true,
+    url=false
+]{biblatex}
+\addbibresource{halstrom.bib}
+
+% Automatically bold "Halstrom" and keep all other authors
+\DeclareNameFormat{author}{%
+  \nameparts{#1}%
+  \ifboolexpr{ test {\ifdefstring{\namepartfamily}{Halstrom}} }
+    {\textbf{\namepartgiveni\ \namepartfamily}}
+    {\namepartgiveni\ \namepartfamily}%
+  \ifthenelse{\value{listcount}<\value{liststop}}
+    {\addcomma\space}
+    {}%
+}
+
+% Suppress location, address, publisher, month, and URL/visited dates
+\AtEveryCitekey{%
+  \clearlist{location}%
+  \clearlist{address}%
+  \clearlist{publisher}%
+  \clearlist{institution}%
+  \clearlist{organization}%
+  \clearfield{month}%
+  \clearfield{year}%
+  \clearfield{urldate}%
+  \clearfield{urlenddate}%
+  \clearfield{isbn}%
+  \clearfield{issn}%
+  \clearfield{note}%
+}
 
 \begin{document}
 
@@ -204,14 +258,26 @@
 \vspace{-0.4em}
 \subsection*{SELECTED PUBLICATIONS}
 
+% % Hidden bibliography call to load the halstrom.bib database for bibentry
+% \nobibliography*
+% \nobibliography{halstrom}
+
 \begin{itemize}
     \parskip=0.1em
-    \item Halstrom, L., et al., ``Comparison of OVERFLOW Computational and Experimental Results for a Blunt Mars Entry Vehicle Concept During Supersonic Retropropulsion.''
-    \item Halstrom, L., et al., \href{https://doi.org/10.2514/6.2023-3837}{``Comparison of OVERFLOW Computational and Experimental Results for a Blunt Mars Entry Vehicle Concept During Supersonic Retropropulsion,''} \emph{AIAA AVIATION 2023 Forum}, AIAA 2023-3837.
-    \item Halstrom, L., and Robinson, S. K., ``Aerodynamic, Moving-Mesh Modeling of Parachute Pendulum Motion: Development and Validation of a CFD Methodology.''
-    \item Halstrom, L., et al., ``OVERFLOW Analysis of Supersonic Retropropulsion Testing on a Blunt Mars Entry Vehicle Concept.''
-    \item Halstrom, L., and Robinson, S. K., ``Investigation of Off-Body Motion Constraints in OVERFLOW Moving Mesh CFD Simulations of an Aerodynamic Pendulum.''
+    \item \fullcite{halstrom2027evaluation}
+    % \item \fullcite{roberts2027overflow}
+    \item \fullcite{halstrom2024comparison}
+    \item \fullcite{halstrom2022overflow}
+    % \item \fullcite{edquist2022computational}
+    \item \fullcite{halstrom2021aerodynamic}
+    \item \fullcite{halstrom2021investigation}
 \end{itemize}
+
+% % Hidden bibliography call to load the halstrom.bib database for bibentry
+% \begingroup
+% \renewcommand{\section}[2]{}
+% \nobibliography{halstrom}
+% \endgroup
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % TECHNICAL SKILLS
