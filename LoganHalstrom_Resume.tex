@@ -3,6 +3,8 @@
 
 \documentclass[10pt,letterpaper,MMMyyyy,nonstop]{simpleresumecv}
 
+\geometry{margin=0.50in, top=0.50in, bottom=0.50in, nohead, includefoot} %tight margins option
+
 % CV Information
 \newcommand{\CVAuthor}{Logan Halstrom}
 \newcommand{\CVTitle}{Resume - Logan Halstrom}
@@ -126,15 +128,14 @@
         {\emph{\DatestampYMD{2020}{06}{07} -- Present}}
 
         \begin{itemize*}
-            \item \textbf{Key Projects and Technical Leadership:}
-            \begin{itemize*}
-                \item \textbf{Artemis I \& II Post-Flight Aerodynamic Analysis:} Reconstructed reentry vehicle trajectory and aerodynamic loads using Flush Air Data System (FADS) flight test data; built CFD-based FADS aerodynamic models and authored Post-Flight Analysis Report FTO memos.
-                \item \textbf{Unitary Plan Wind Tunnel Computational Characterization:} Led a multi-center team of 10--20 engineers modeling the Ames 11-ft Wind Tunnel; directed development of a new computational boundary condition for wall slots and planned validation wind tunnel tests.
-                \item \textbf{Subsonic Flight Demonstrator (X-66 SFD):} Developed CFD framework for transonic truss-braced wing aero studies in collaboration with Space Act Agreement industry partners; simulated Ames UPWT conditions to refine flight vehicle models.
-                \item \textbf{Orion Crew Vehicle Aerodynamic Analysis:} Executed 1,000+ transonic/supersonic CFD simulations to formulate the Orion Aero Database v1.0 release milestone; developed machine learning aero models fusing wind tunnel and CFD data.
-                \item \textbf{Mars Vehicle Supersonic Retropropulsion (SRP):} Executed 50+ high-fidelity CFD simulations of SRP flow fields for Hypersonic Inflatable Aerodynamic Decelerators (HIAD); correlated results to wind tunnel test data to quantify CFD uncertainty.
-                \item \textbf{CFD Software Development:} Contributed to NASA's OVERFLOW development roadmap, maintained team version control repositories, and facilitated group migration to the CAPE CFD automation platform.
-            \end{itemize*}
+            \item \textbf{OVERFLOW CFD Integration \& Maintenance Lead:} Manages the engineering team responsible for OVERFLOW solver development, code maintenance, and user support; drives software integration with wind tunnel experimental systems and automated analysis pipelines.
+            \item \textbf{Artemis Post-Flight Aerodynamic Analysis:} Reconstructed reentry vehicle trajectory and aerodynamic loads using Flush Air Data System (FADS) flight test data; authored Flight Test Objective memos for Artemis I/II Post-Flight Analysis Reports.
+            % \item built CFD-based FADS aerodynamic models
+            \item \textbf{Orion Crew Vehicle Aerodynamic Analysis:} Executed 1,000+ transonic/supersonic CFD simulations to formulate critical aero database release ahead of first crewed flight; developed machine learning aero models fusing wind tunnel and CFD data.
+            \item \textbf{Unitary Plan Wind Tunnel Computational Characterization:} Led a multi-center team of 10--20 engineers modeling the Ames 11-ft Wind Tunnel; directed development of a new computational boundary condition for wall slots and planned validation wind tunnel tests.
+            % \item \textbf{CFD Software Development:} Contributed to NASA's OVERFLOW development roadmap, maintained team version control repositories, and facilitated group migration to the CAPE CFD automation platform.
+            \item \textbf{Subsonic Flight Demonstrator (X-66 SFD):} Developed CFD framework for transonic truss-braced wing aero studies in collaboration with Space Act Agreement industry partners; simulated Ames UPWT conditions to refine flight vehicle models.
+            \item \textbf{Mars Vehicle Supersonic Retropropulsion (SRP):} Executed 50+ high-fidelity CFD simulations of SRP flow fields for Hypersonic Inflatable Aerodynamic Decelerators (HIAD); correlated results to wind tunnel test data to quantify CFD uncertainty.
             \item \textbf{Supervisor:} Joseph Garcia
         \end{itemize*}
 
@@ -149,10 +150,10 @@
         {\emph{\DatestampYMD{2016}{01}{15} -- \DatestampYMD{2020}{06}{07}}}
 
         \begin{itemize*}
-            \item Executed dynamic launch abort simulations analyzing crew module/service module separation and rocket plume proximity aerodynamics.
-            \item Developed a Python-based parallel Genetic Algorithm (NSGA-II) for sensor array placement optimization on the Orion FADS (Artemis I/II).
-            \item Modeled swinging parachute unsteady aerodynamics and evaluated wind tunnel wall dynamic loading risks under flow blockage.
             \item Developed unified FADS trajectory reconstruction algorithms utilized across inter-center flight analysis teams.
+            \item Developed a Python-based parallel Genetic Algorithm (NSGA-II) for FADS sensor array placement optimization, informing Artemis I Orion design.
+            \item Modeled swinging parachute unsteady aerodynamics and evaluated wind tunnel wall dynamic loading risks under flow blockage.
+            \item Executed dynamic launch abort simulations analyzing crew module/service module separation and rocket plume proximity aerodynamics.
             \item \textbf{Supervisors:} Ben Kirk, Steve Labbe
         \end{itemize*}
 
@@ -162,8 +163,8 @@
 
         \begin{itemize*}
             \item Designed and executed WB-57 aircraft pitot-static calibration flight tests; validated GPS ground-speed calibration algorithms in MATLAB.
+            \item Authored Flight Test Plans, conducted Test Readiness Reviews, and assisted in Reduced Gravity Operations safety inspections.
             \item Constructed overset grid topologies in Chimera Grid Tools and OVERFLOW for moving-body parachute dynamics and T-38 crew egress meshes.
-            \item Authored Flight Test Plans, supported Safety Reviews, and assisted in Reduced Gravity Operations inspections.
             \item \textbf{Supervisors:} Gregory Johnson, Son Nguyen
         \end{itemize*}
 
@@ -299,8 +300,8 @@
 \begin{indentsection}{\parindent}
     \hyphenpenalty=1000
     \begin{description*}
-        \item[Languages:] English (Native), Spanish (Basic/Novice), Russian (Basic/Novice)
-        \item[Interests:] Backpacking, running, reading, cinema, cooking, gardening, digital photography, acoustic guitar, world travel
+        \item[Languages:] English (Native), Spanish (Basic), Russian (Basic)
+        \item[Interests:] Long-distance running, backpacking, reading, cooking, gardening, photography, acoustic guitar, world travel %cinema,
     \end{description*}
 \end{indentsection}
 
